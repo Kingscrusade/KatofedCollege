@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Katofed College</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Katofed<span> College</span></div>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index4.html" class="btn-cta magnetic">Contact us</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="grid-section">
+            <div class="section-header reveal">
+                <h2>Contact Us</h2>
+                <div class="underline"></div>
+            </div>
+
+            <div class="contact-container reveal">
+                <form id="contact-form" action="https://formspree.io/f/mwvnjnpp" method="POST">
+    <div class="contact-row">
+        <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" required />
+        </div>
+        <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required />
+        </div>
+
+        <div class="field">
+    <label for="reason">Reason for Contacting</label>
+    <select id="reason" name="reason" required>
+        <option value="" disabled selected>Select a reason</option>
+        <option value="admissions">Admissions Inquiry</option>
+        <option value="general">General Question</option>
+        <option value="support">Technical Support</option>
+        <option value="other">Other</option>
+    </select>
+</div>
+
+<div class="no">
+    <p>School phone no: +234 802 110 3622</p>
+</div>
+
+        <div class="field" style="grid-column: 1 / -1;">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+        </div>
+    </div>
+
+    <div style="margin-top: 1rem;">
+        <button class="btn-primary" type="submit">Send Message</button>
+    </div>
+</form>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,223 @@
+:root {
+    --primary: #1c0474;
+    --accent: #d6d79c;
+    --dark: #121212;
+    --white: #ffffff;
+    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+html { scroll-behavior: smooth; }
+body { background: #f8f9fa; overflow-x: hidden; color: var(--dark); }
+
+/* --- Navbar --- */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 8%; background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px); position: fixed; width: 100%; z-index: 2000;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.logo { font-weight: 700; font-size: 1.5rem; color: var(--primary); }
+.logo span { color: var(--accent); }
+
+.nav-links { display: flex; list-style: none; gap: 2rem; align-items: center; transition: 0.5s ease; }
+.nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; }
+
+.btn-cta { background: var(--primary); color: var(--white) !important; padding: 0.7rem 1.5rem; border-radius: 50px; }
+
+/* --- Mobile Menu Toggle --- */
+.menu-toggle { display: none; cursor: pointer; flex-direction: column; gap: 6px; z-index: 2001; }
+.bar { width: 25px; height: 3px; background: var(--primary); border-radius: 5px; transition: 0.3s; }
+
+/* --- Hero Section with your Local Image --- */
+.hero {
+    height: 95vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+   
+    /* 1. The Gradient Overlay: keeps text readable */
+    /* 2. The URL: Change 'campus.jpg' to your exact filename */
+    background: linear-gradient(rgba(18, 18, 18, 0.6), rgba(18, 18, 18, 0.6)),
+                url('image\ 2.png');
+   
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* This creates a cool parallax effect when scrolling */
+   
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Add a subtle fade-in for the background image on load */
+.hero {
+    animation: fadeInBackground 1.5s ease-in-out;
+}
+
+@keyframes fadeInBackground {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- Floating Info Bar --- */
+.quick-info { margin-top: -60px; padding: 0 8%; z-index: 100; position: relative; }
+.info-card {
+    background: var(--white); display: flex; padding: 2rem; border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1); justify-content: space-around;
+}
+.info-item { display: flex; align-items: center; gap: 1rem; }
+.info-icon { font-size: 1.5rem; background: #e0f7fa; padding: 10px; border-radius: 12px; }
+.info-text h4 { font-size: 0.90rem; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; }
+.info-text p {
+    font-size: 10px;
+}
+.info-divider { width: 1px; height: 40px; background: #eee; }
+
+/* --- Cards --- */
+.grid-section { padding: 100px 8% 50px; }
+.card-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3rem; }
+.card { background: var(--white); padding: 3rem 2rem; border-radius: 20px; text-align: center; transition: var(--transition); position: relative; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+.card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,229,255,0.15); }
+.card::after { content: ''; position: absolute; top: -50%; left: -100%; width: 50%; height: 200%; background: rgba(255,255,255,0.2); transform: rotate(25deg); transition: 0.5s; }
+.card:hover::after { left: 150%; }
+
+/* --- Responsive Menu Logic --- */
+@media (max-width: 900px) {
+    .menu-toggle { display: flex; }
+    .nav-links {
+        position: fixed; right: -100%; top: 0; width: 75%; height: 100vh;
+        background: var(--white); flex-direction: column; justify-content: center;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+    }
+    .nav-links.active { right: 0; }
+   
+    /* Hamburger to X Transformation */
+    .menu-toggle.active .bar:nth-child(2) { opacity: 0; }
+    .menu-toggle.active .bar:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+    .menu-toggle.active .bar:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+    .info-card { flex-direction: column; gap: 1.5rem; text-align: center; }
+    .info-item { flex-direction: column; }
+    .info-divider { display: none; }
+}
+
+/* --- Reveal Animations --- */
+.reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* --- Footer --- */
+.site-footer { background: #0f1724; color: #cbd5e1; padding: 40px 8%; }
+.footer-inner { display: flex; gap: 2rem; justify-content: space-between; flex-wrap: wrap; }
+.footer-col { flex: 1 1 220px; }
+.footer-col h4 { color: var(--accent); margin-bottom: 0.5rem; }
+.footer-col p, .footer-col li { font-size: 0.9rem; line-height: 1.6; }
+.footer-col ul { list-style: none; padding: 0; }
+.footer-col a { color: #cbd5e1; text-decoration: none; }
+.footer-bottom { text-align: center; margin-top: 20px; color: #94a3b8; font-size: 0.9rem; }
+
+/* --- Contact Form --- */
+.contact-container { max-width: 900px; margin: 8rem auto; background: var(--white); border-radius: 12px; padding: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+.contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.contact-row .field { display: flex; flex-direction: column; }
+.contact-row label { font-weight: 600; margin-bottom: 6px; color: var(--primary); }
+.contact-row input, .contact-row textarea { padding: 10px 12px; border: 1px solid #e6e9ef; border-radius: 8px; font-size: 0.95rem; }
+.contact-row textarea { min-height: 120px; resize: vertical; }
+.btn-primary { background: var(--primary); color: var(--white); padding: 10px 18px; border: none; border-radius: 8px; cursor: pointer; }
+
+/* --- Auth Button Styles --- */
+.btn-auth {
+    background: var(--accent);
+    color: var(--primary) !important;
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+.btn-auth:hover {
+    background: #c9cc7d;
+    transform: translateY(-2px);
+}
+
+#user-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+#user-name {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.btn-logout {
+    background: #d32f2f;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-logout:hover {
+    background: #b71c1c;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+    .footer-inner { flex-direction: column; }
+    .contact-row { grid-template-columns: 1fr; }
+}
+
+/* Keep your original input styling */
+.contact form .input-box input,
+.contact form .input-box select, /* Added select here */
+.contact form textarea {
+    width: 100%;
+    padding: 1.5rem;
+    font-size: 1.6rem;
+    color: var(--text-color); /* Uses your existing variable */
+    background: var(--second-bg-color); /* Uses your existing variable */
+    border-radius: .8rem;
+    margin: .7rem 0;
+    border: none;
+    outline: none;
+}
+
+.contact form .input-box {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.contact form .input-box input,
+.contact form .input-box select {
+    width: 49%; /* Keeps the 2-per-row look from your screenshot */
+}
+
+/* DECORATION: Subtle glow when clicking */
+.contact form .input-box input:focus,
+.contact form .input-box select:focus,
+.contact form textarea:focus {
+    border: 2px solid var(--main-color); /* Your cyan/blue color */
+    box-shadow: 0 0 1rem var(--main-color);
+}
+
+/* Style the dropdown options so they aren't white/plain */
+select option {
+    background: var(--second-bg-color);
+    color: var(--text-color);
+}
+
+.no{
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.1rem;
+    color: var(--primary);
+    font-weight: 700;
+}
